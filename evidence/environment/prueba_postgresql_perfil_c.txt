@@ -1,0 +1,44 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261031011755
+Nombre de usuario: DESKTOP-SSFKJ6S\E5570
+Usuario RunAs: DESKTOP-SSFKJ6S\E5570
+Nombre de la configuración: 
+Máquina: DESKTOP-SSFKJ6S (Microsoft Windows NT 10.0.19045.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 3744
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es .\evidence\environment\prueba_postgresql_perfil_c.txt
+PS C:\benchmark-json-databases> Write-Output "=== FECHA Y HORA ==="
+=== FECHA Y HORA ===
+PS C:\benchmark-json-databases> Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+2026-10-31 01:17:55
+PS C:\benchmark-json-databases> Write-Output "`n=== ESTADO DEL SERVICIO ==="
+
+=== ESTADO DEL SERVICIO ===
+PS C:\benchmark-json-databases> docker compose --profile postgresql ps
+NAME                                    IMAGE            COMMAND                  SERVICE      CREATED              STATUS                    PORTS
+benchmark-json-databases-postgresql-1   postgres:16.15   "docker-entrypoint.s…"   postgresql   About a minute ago   Up 59 seconds (healthy)   127.0.0.1:5433->5432/tcp
+PS C:\benchmark-json-databases> Write-Output "`n=== LIMITES DEL CONTENEDOR ==="
+
+=== LIMITES DEL CONTENEDOR ===
+PS C:\benchmark-json-databases> docker inspect benchmark-json-databases-postgresql-1 --format "CPU={{.HostConfig.NanoCpus}} Memory={{.HostConfig.Memory}} MemorySwap={{.HostConfig.MemorySwap}}"
+CPU=1000000000 Memory=1073741824 MemorySwap=1073741824
+PS C:\benchmark-json-databases> Write-Output "`n=== ESTADO DE SALUD ==="
+
+=== ESTADO DE SALUD ===
+PS C:\benchmark-json-databases> docker inspect benchmark-json-databases-postgresql-1 --format "{{.State.Health.Status}}"
+healthy
+PS C:\benchmark-json-databases> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261031011757
+**********************

@@ -1,0 +1,8 @@
+﻿VALIDACION DE EQUIVALENCIA Q2
+Registros MongoDB: 1000
+Registros PostgreSQL: 1000
+Registros unicos MongoDB: 1000
+Registros unicos PostgreSQL: 1000
+Diferencias MongoDB: 0
+Diferencias PostgreSQL: 0
+RESULTADO: VALIDACION CORRECTA.

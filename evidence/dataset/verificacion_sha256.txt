@@ -1,0 +1,8 @@
+﻿
+
+Algorithm : SHA256
+Hash      : B747BDFEA2EB07770C91277133CD9536B6B7BC2A0B044BB1F55DA20D44476C9B
+Path      : C:\benchmark-json-databases\results\raw\orders.jsonl
+
+
+

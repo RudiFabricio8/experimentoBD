@@ -1,0 +1,16 @@
+﻿# CPU: consumo promedio en cores durante el ultimo minuto
+rate(container_cpu_usage_seconds_total{id="/docker/CONTAINER_ID"}[1m])
+
+# Memoria activa en MiB
+container_memory_working_set_bytes{id="/docker/CONTAINER_ID"} / 1024 / 1024
+
+# CPU throttling: segundos restringidos por segundo
+rate(container_cpu_cfs_throttled_seconds_total{id="/docker/CONTAINER_ID"}[1m])
+
+# Porcentaje de periodos de CPU con throttling
+100 * rate(container_cpu_cfs_throttled_periods_total{id="/docker/CONTAINER_ID"}[1m])
+/
+rate(container_cpu_cfs_periods_total{id="/docker/CONTAINER_ID"}[1m])
+
+# Eventos OOM acumulados
+container_oom_events_total{id="/docker/CONTAINER_ID"}

@@ -1,0 +1,42 @@
+﻿DECISIONES METODOLOGICAS DEL DATASET
+Proyecto: MongoDB vs PostgreSQL JSONB
+
+1. VOLUMEN
+- 500000 ordenes.
+- Promedio de 3 items por orden.
+- Se utilizaran 2, 3 y 4 items de manera equilibrada.
+- Total esperado: 1500000 items.
+
+2. CAMPO PAYMENT.FINAL_TOTAL
+El documento original utiliza payment.final_total en Q2,
+pero no define este campo en la estructura del dataset.
+
+Se agrega payment.final_total como campo numerico adicional
+para permitir la ejecucion de Q2 sin modificar su consulta.
+
+3. ESTRUCTURA PAYMENT.TOTALS
+Se define como:
+- subtotal
+- tax
+- discount
+
+4. FORMULA
+subtotal = suma de qty * price de los items.
+tax = suma de los impuestos calculados por item.
+discount = suma de los descuentos monetarios de la orden.
+final_total = subtotal + tax - discount.
+
+5. CAMPOS NO DETALLADOS
+Se definen estructuras sinteticas para:
+- items.discounts
+- customer.geo.coordinates
+- metadata.flags
+
+6. REPRODUCIBILIDAD
+Se utilizara una semilla aleatoria fija.
+Los mismos datos se cargaran en MongoDB y PostgreSQL.
+
+7. ALCANCE
+Estas decisiones son convenciones de implementacion del dataset
+y no deben confundirse con requisitos expresamente definidos
+en el documento original.

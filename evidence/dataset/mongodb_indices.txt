@@ -1,0 +1,5 @@
+﻿MongoDB - Preparación de colección e índices
+Fecha: 2026-10-31 01:55:41
+Base de datos: benchmark
+Colección: orders
+Índices: _id_, idx_timestamp, idx_order_id (unique)

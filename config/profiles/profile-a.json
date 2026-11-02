@@ -1,0 +1,6 @@
+﻿{
+  "name": "profile-a",
+  "cpus": 4,
+  "memory": "4096m",
+  "memory_swap": "4096m"
+}

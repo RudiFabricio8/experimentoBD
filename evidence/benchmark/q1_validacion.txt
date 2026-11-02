@@ -1,0 +1,8 @@
+﻿VALIDACION DE EQUIVALENCIA Q1
+Fecha: 2026-10-31 17:51:58
+Grupos MongoDB: 32
+Grupos PostgreSQL: 32
+Grupos coincidentes: 32
+Diferencias encontradas: 0
+
+RESULTADO: VALIDACION CORRECTA. Los 32 grupos coinciden.

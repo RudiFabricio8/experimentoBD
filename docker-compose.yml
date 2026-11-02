@@ -1,0 +1,101 @@
+﻿
+services:
+  mongodb:
+    image: ${MONGODB_IMAGE:?Define MONGODB_IMAGE en .env}
+    profiles:
+      - mongodb
+    ports:
+      - "127.0.0.1:27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Define MONGO_USER en .env}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Define MONGO_PASSWORD en .env}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - benchmark_net
+    cpus: ${CPU_LIMIT:-1}
+    mem_limit: ${MEMORY_LIMIT:-1024m}
+    memswap_limit: ${MEMORY_SWAP_LIMIT:-1024m}
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mongosh --quiet --username "$$MONGO_INITDB_ROOT_USERNAME" --password "$$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --eval "db.adminCommand('ping').ok"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  postgresql:
+    image: ${POSTGRES_IMAGE:?Define POSTGRES_IMAGE en .env}
+    profiles:
+      - postgresql
+    ports:
+      - "127.0.0.1:5433:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Define POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Define POSTGRES_DB en .env}
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    networks:
+      - benchmark_net
+    cpus: ${CPU_LIMIT:-1}
+    mem_limit: ${MEMORY_LIMIT:-1024m}
+    memswap_limit: ${MEMORY_SWAP_LIMIT:-1024m}
+    restart: "no"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.2
+    profiles:
+      - monitoring
+    privileged: true
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    networks:
+      - benchmark_net
+    restart: "no"
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles:
+      - monitoring
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./config/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - benchmark_net
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+    restart: "no"
+
+volumes:
+  mongodb_data:
+    name: benchmark_mongodb_data
+  postgresql_data:
+    name: benchmark_postgresql_data
+  prometheus_data:
+    name: benchmark_prometheus_data
+
+networks:
+  benchmark_net:
+    name: benchmark_net
+    driver: bridge

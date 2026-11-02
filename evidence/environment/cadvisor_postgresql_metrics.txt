@@ -1,0 +1,40 @@
+﻿VALIDACION DE METRICAS CADVISOR - POSTGRESQL
+Fecha: 2026-10-31 22:24:24
+Contenedor: benchmark-json-databases-postgresql-1
+ID: 573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34
+
+METRICAS:
+container_blkio_device_usage_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",major="8",minor="64",operation="Read"} 0 1793507060657
+container_blkio_device_usage_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",major="8",minor="64",operation="Write"} 229376 1793507060657
+container_cpu_cfs_periods_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 5853 1793507060657
+container_cpu_cfs_throttled_periods_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_cpu_cfs_throttled_seconds_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_cpu_load_average_10s{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_cpu_system_seconds_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 46.505524 1793507060657
+container_cpu_usage_seconds_total{cpu="total",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 147.15102 1793507060657
+container_cpu_user_seconds_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 100.645495 1793507060657
+container_fs_reads_bytes_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_fs_reads_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_fs_writes_bytes_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 229376 1793507060657
+container_fs_writes_total{device="/dev/sde",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 16 1793507060657
+container_last_seen{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 1.793507061e+09 1793507061360
+container_memory_cache{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 2.4764416e+07 1793507060657
+container_memory_failcnt{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_memory_failures_total{failure_type="pgfault",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",scope="container"} 4.539739e+06 1793507060657
+container_memory_failures_total{failure_type="pgfault",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",scope="hierarchy"} 4.539739e+06 1793507060657
+container_memory_failures_total{failure_type="pgmajfault",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",scope="container"} 0 1793507060657
+container_memory_failures_total{failure_type="pgmajfault",id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34",scope="hierarchy"} 0 1793507060657
+container_memory_kernel_usage{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_memory_mapped_file{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 1.1137024e+07 1793507060657
+container_memory_max_usage_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 3.9268352e+07 1793507060657
+container_memory_rss{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 4.304896e+06 1793507060657
+container_memory_swap{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_memory_usage_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 3.2198656e+07 1793507060657
+container_memory_working_set_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 3.2186368e+07 1793507060657
+container_oom_events_total{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0 1793507060657
+container_spec_cpu_period{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 100000
+container_spec_cpu_quota{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 400000
+container_spec_cpu_shares{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 2597
+container_spec_memory_limit_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 4.294967296e+09
+container_spec_memory_reservation_limit_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0
+container_spec_memory_swap_limit_bytes{id="/docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34"} 0

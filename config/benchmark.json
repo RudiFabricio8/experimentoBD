@@ -1,0 +1,25 @@
+{
+    "engines": [
+        "mongodb",
+        "postgresql"
+    ],
+    "profiles": [
+        "A",
+        "B",
+        "C"
+    ],
+    "queries": [
+        "Q1",
+        "Q2"
+    ],
+    "concurrency_levels": [
+        1,
+        10,
+        50
+    ],
+    "repetitions": 3,
+    "warmup_seconds": 60,
+    "measurement_seconds": 300,
+    "cooldown_seconds": 60,
+    "results_directory": "results/raw"
+}

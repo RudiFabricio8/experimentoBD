@@ -1,0 +1,22 @@
+﻿ETAPA: Verificacion de estructura, indices y almacenamiento de PostgreSQL
+FECHA: 2026-10-31
+MOTOR: PostgreSQL 16.15
+BASE DE DATOS: benchmark
+TABLA: orders
+
+DOCUMENTOS: 500000
+FORMATO: JSONB
+COLUMNA: data
+
+INDICES:
+- orders_pkey: B-tree sobre id (11 MB).
+- idx_order_id: B-tree unico sobre data->>'order_id' (28 MB).
+- idx_timestamp: B-tree sobre data->>'timestamp' (19 MB).
+
+ALMACENAMIENTO:
+- Tabla sin indices: 734 MB.
+- Espacio total incluyendo indices: 792 MB.
+- Espacio total de indices: 58 MB.
+
+RESULTADO: Verificacion exitosa.
+OBSERVACION: La tabla contiene los 500000 documentos esperados y los dos indices secundarios definidos para la comparacion con MongoDB.

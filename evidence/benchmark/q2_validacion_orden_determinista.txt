@@ -1,0 +1,12 @@
+﻿VALIDACION Q2 CON ORDEN DETERMINISTA
+
+MongoDB: 1000 registros
+PostgreSQL: 1000 registros
+Coincidencias en orden: 1000
+Diferencias: 0
+
+Ordenamiento:
+1. payment.final_total DESC
+2. order_id ASC
+
+RESULTADO: VALIDACION CORRECTA

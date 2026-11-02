@@ -1,0 +1,40 @@
+﻿VALIDACION DE CONSULTAS PROMETHEUS
+Fecha: 2026-10-31 22:30:49
+Objetivos: Prometheus y cAdvisor
+Contenedor PostgreSQL: 573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34
+
+===== container_cpu_usage_seconds_total =====
+ID: / | Valor: 2791.615995
+ID: /docker | Valor: 490.012552
+ID: /docker/1e398d217d69cb8f7350e9a6431377731af8dbac5e7cafdb92ae9c9fd12d1d59 | Valor: 0.847174
+ID: /docker/3863bc65207ae220b527fbb2747018da1eec793fb256ee63077334e1d2ef8a00 | Valor: 2.442243
+ID: /docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34 | Valor: 151.520443
+ID: /non-systemd | Valor: 1503.231944
+ID: /restricted | Valor: 798.166459
+
+===== container_memory_working_set_bytes =====
+ID: / | Valor: 1479290880
+ID: /docker | Valor: 837550080
+ID: /docker/1e398d217d69cb8f7350e9a6431377731af8dbac5e7cafdb92ae9c9fd12d1d59 | Valor: 38473728
+ID: /docker/3863bc65207ae220b527fbb2747018da1eec793fb256ee63077334e1d2ef8a00 | Valor: 27533312
+ID: /docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34 | Valor: 32034816
+ID: /docker/buildx | Valor: 0
+ID: /kubepods | Valor: 0
+ID: /non-systemd | Valor: 317870080
+ID: /podruntime | Valor: 0
+ID: /procd-paused | Valor: 0
+ID: /restricted | Valor: 89731072
+
+===== container_oom_events_total =====
+ID: / | Valor: 0
+ID: /docker | Valor: 0
+ID: /docker/1e398d217d69cb8f7350e9a6431377731af8dbac5e7cafdb92ae9c9fd12d1d59 | Valor: 0
+ID: /docker/3863bc65207ae220b527fbb2747018da1eec793fb256ee63077334e1d2ef8a00 | Valor: 0
+ID: /docker/573f45088db754ec6725eccd33155e873050f292a2362b07d78655748d1d7f34 | Valor: 0
+ID: /docker/buildx | Valor: 0
+ID: /kubepods | Valor: 0
+ID: /non-systemd | Valor: 0
+ID: /podruntime | Valor: 0
+ID: /procd-paused | Valor: 0
+ID: /restricted | Valor: 0
+

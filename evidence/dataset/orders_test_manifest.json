@@ -1,0 +1,13 @@
+{
+  "generated_at": "2026-10-31T07:25:16.844897+00:00",
+  "seed": 20261031,
+  "orders": 1000,
+  "items": 2999,
+  "average_items_per_order": 2.999,
+  "output_file": "C:\\benchmark-json-databases\\results\\raw\\orders_test.jsonl",
+  "file_size_bytes": 994886,
+  "generation_seconds": 0.295,
+  "validation": "passed",
+  "final_total_rule": "subtotal + tax - discount",
+  "format": "JSON Lines"
+}

@@ -1,0 +1,10 @@
+﻿VERIFICACION DE POSTGRESQL
+Fecha: 2026-10-31 22:42:38
+Motor: PostgreSQL 16.15
+Base de datos: benchmark
+Tabla: orders
+Registros confirmados: 500000
+work_mem: 4MB
+shared_buffers: 128MB
+Estado: HEALTHY
+Resultado: DATOS INTEGROS Y DISPONIBLES

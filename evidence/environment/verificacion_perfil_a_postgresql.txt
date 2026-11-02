@@ -1,0 +1,15 @@
+﻿VERIFICACION DEL SELECTOR DE PERFILES
+Fecha: 2026-10-31 22:08:48
+
+Motor: PostgreSQL
+Perfil: A
+CPU: 4
+RAM: 4096m
+Memoria + swap: 4096m
+
+Estado del contenedor: healthy
+Registros después de recrear: 500000
+
+Resultado: CORRECTO.
+La recreacion del contenedor no produjo perdida de datos.
+El volumen persistente se conservó.

@@ -1,0 +1,15 @@
+﻿VERIFICACION DEL SELECTOR DE PERFILES
+Fecha: 2026-10-31 18:11:00
+
+Motor: MongoDB
+Perfil: A
+CPU: 4
+RAM: 4096m
+Memoria + swap: 4096m
+
+Estado del contenedor: healthy
+Documentos después de recrear: 500000
+
+Resultado: CORRECTO.
+La recreacion del contenedor no produjo perdida de datos.
+El volumen persistente se conservó.

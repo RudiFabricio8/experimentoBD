@@ -1,0 +1,12 @@
+﻿VALIDACION DE CONFIGURACION DE PROMETHEUS
+Fecha: 2026-10-31 22:15:39
+
+Archivo: config/monitoring/prometheus.yml
+Imagen utilizada: prom/prometheus:v3.5.0
+Herramienta: promtool check config
+
+Resultado:
+SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+Estado: CORRECTO.
+La sintaxis YAML y la estructura de configuracion fueron aceptadas por Prometheus.

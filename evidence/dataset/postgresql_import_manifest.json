@@ -1,0 +1,19 @@
+{
+  "engine": "PostgreSQL",
+  "version": "16.15",
+  "database": "benchmark",
+  "table": "orders",
+  "column": "data",
+  "format": "JSONB",
+  "dataset": "results\\raw\\orders.jsonl",
+  "dataset_size_bytes": 497440018,
+  "dataset_sha256": "b747bdfea2eb07770c91277133cd9536b6b7bc2a0b044bb1f55da20d44476c9b",
+  "expected_documents": 500000,
+  "inserted_documents": 500000,
+  "verified_documents": 500000,
+  "batch_size": 1000,
+  "started_at_utc": "2026-10-31T23:17:25.803390+00:00",
+  "finished_at_utc": "2026-10-31T23:19:21.410014+00:00",
+  "duration_seconds": 115.607,
+  "status": "success"
+}

@@ -1,0 +1,21 @@
+﻿ETAPA: Verificacion de carga inicial de MongoDB
+FECHA: 2026-10-31
+MOTOR: MongoDB 8.0.34
+BASE DE DATOS: benchmark
+COLECCION: orders
+
+DOCUMENTOS REGISTRADOS: 500000
+INDICE _id_: Presente
+INDICE idx_timestamp: Presente
+INDICE idx_order_id: Presente (unico)
+
+DOCUMENTO DE EJEMPLO: Recuperado correctamente
+ESTADISTICAS DE COLECCION: Recuperadas correctamente
+
+TAMANO LOGICO: 508 MB aproximadamente
+ALMACENAMIENTO FISICO: 193 MB aproximadamente
+TAMANO PROMEDIO POR DOCUMENTO: 1066 bytes
+DOCUMENTOS HUERFANOS: 0
+
+RESULTADO: Verificacion exitosa.
+OBSERVACION: La coleccion contiene los 500000 documentos esperados y los indices definidos.

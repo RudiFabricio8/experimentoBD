@@ -1,0 +1,20 @@
+﻿
+
+Metrica    : CPU_segundos
+Valor      : 13.564214
+Contenedor : /docker/e76f4835c9cf1d642d206d26dc748b0776547f5101e5135730927c94d133819c
+
+Metrica    : Memoria_bytes
+Valor      : 212144128
+Contenedor : /docker/e76f4835c9cf1d642d206d26dc748b0776547f5101e5135730927c94d133819c
+
+Metrica    : Eventos_OOM
+Valor      : 0
+Contenedor : /docker/e76f4835c9cf1d642d206d26dc748b0776547f5101e5135730927c94d133819c
+
+Metrica    : CPU_throttling_segundos
+Valor      : 0
+Contenedor : /docker/e76f4835c9cf1d642d206d26dc748b0776547f5101e5135730927c94d133819c
+
+
+
