@@ -1,0 +1,8 @@
+[
+  {
+    "execution_id": "official_mongodb_Q1_B_c50_r1_constrained_20261206_081013_978246_f76cf6",
+    "status": "REVIEW",
+    "reason": "MongoDB Q1, profile B, concurrency 50: 37 Docker healthchecks timed out at 5s during the measured interval; health probes added asymmetric load. Rerun required with revised 30s/20s healthcheck.",
+    "invalidated_at_utc": "2026-12-06T14:10:00Z"
+  }
+]

@@ -1,4 +1,4 @@
-﻿db = db.getSiblingDB("benchmark");
+db = db.getSiblingDB("benchmark");
 db.orders.aggregate([
     {
         $unwind: "$items"
@@ -19,8 +19,10 @@ db.orders.aggregate([
                     $multiply: ["$items.qty", "$items.price"]
                 }
             },
-            average_price: {
-                $avg: "$items.price"
+            average_revenue: {
+                $avg: {
+                    $multiply: ["$items.qty", "$items.price"]
+                }
             },
             item_count: {
                 $sum: 1
@@ -33,7 +35,7 @@ db.orders.aggregate([
             country: "$_id.country",
             category: "$_id.category",
             total_amount: { $round: ["$total_amount", 2] },
-            average_price: { $round: ["$average_price", 2] },
+            average_revenue: { $round: ["$average_revenue", 2] },
             item_count: 1
         }
     },

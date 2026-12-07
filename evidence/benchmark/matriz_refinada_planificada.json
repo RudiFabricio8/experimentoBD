@@ -1,0 +1,34 @@
+{
+  "expected_runs": 162,
+  "profiles": [
+    "A",
+    "B",
+    "C"
+  ],
+  "engines": [
+    "mongodb",
+    "postgresql"
+  ],
+  "queries": {
+    "Q1": "not_applicable",
+    "Q2": [
+      "constrained",
+      "expanded"
+    ]
+  },
+  "concurrency": [
+    1,
+    10,
+    50
+  ],
+  "repetitions": 3,
+  "protocol_seconds": {
+    "warmup": 60,
+    "measurement": 300,
+    "cooldown": 60
+  },
+  "evidence_cut_utc": "2026-12-07T02:41:14.315056+00:00",
+  "valid": 116,
+  "failed_terminal": 8,
+  "not_attempted": 38
+}

@@ -11,9 +11,13 @@
   "expected_documents": 500000,
   "inserted_documents": 500000,
   "verified_documents": 500000,
+  "indexes": [
+    "orders_pkey",
+    "idx_timestamp"
+  ],
   "batch_size": 1000,
-  "started_at_utc": "2026-10-31T23:17:25.803390+00:00",
-  "finished_at_utc": "2026-10-31T23:19:21.410014+00:00",
-  "duration_seconds": 115.607,
+  "started_at_utc": "2026-12-06T05:26:15.944325+00:00",
+  "finished_at_utc": "2026-12-06T05:28:03.172198+00:00",
+  "duration_seconds": 107.228,
   "status": "success"
 }

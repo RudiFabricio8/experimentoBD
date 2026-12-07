@@ -1,0 +1,36 @@
+Contenedor validado: mongodb, perfil B, 2 CPU, 2048m RAM; política de memoria cgroups_v2_no_additional_swap.
+
+Preparando ejecución...
+Modo: OFICIAL
+Motor: mongodb
+Consulta: Q1
+Perfil: B
+Concurrencia: 1
+Repetición: 1
+Calentamiento: 60s
+Medición: 300s
+Enfriamiento: 60s
+
+Conectando trabajadores...
+
+Consultando métricas Prometheus de la ventana medida...
+
+=======================================================
+RESULTADO DE LA EJECUCIÓN
+=======================================================
+Modo: OFFICIAL
+Operaciones completadas: 88
+Errores: 0
+Resultados por operación: 32
+Duración observada: 301.9365s
+QPS: 0.2915
+p50: 3430.77415
+p95: 3797.5129
+p99: 4137.769543999998
+Estado: SUCCESS
+Estado métricas Prometheus: SUCCESS
+CSV métricas: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\metrics_official_mongodb_Q1_B_c1_r1_constrained_20261206_071424_205120_27b685.csv
+CSV resumen: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\benchmark_results.csv
+CSV latencias: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\latencies_official_mongodb_Q1_B_c1_r1_constrained_20261206_071424_205120_27b685.csv
+
+Enfriamiento: 60 segundos.

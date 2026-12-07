@@ -1,0 +1,29 @@
+{
+  "captured_at_utc": "2026-12-06T21:22:01.665334+00:00",
+  "host_os": "Windows-10-10.0.19045-SP0",
+  "python_version": "3.13.2",
+  "docker_client_version": "29.9.2",
+  "docker_server_version": "29.9.2",
+  "docker_cpus": "8",
+  "docker_memory_bytes": "8270802944",
+  "cgroup_version": "2",
+  "docker_compose_version": "5.6.1",
+  "cadvisor_image": "ghcr.io/google/cadvisor:v0.61.1",
+  "node_exporter_image": "prom/node-exporter:v1.9.1",
+  "prometheus_scrape_interval_seconds": 1,
+  "profiles": {
+    "B": {
+      "name": "profile-b",
+      "cpus": 2,
+      "memory": "2048m",
+      "memory_swap": "2048m"
+    },
+    "C": {
+      "name": "profile-c",
+      "cpus": 1,
+      "memory": "1024m",
+      "memory_swap": "1024m"
+    }
+  },
+  "docker_memory_gib": 7.703
+}

@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-06T05:30:12.354291+00:00",
+  "dataset_sha256": "b747bdfea2eb07770c91277133cd9536b6b7bc2a0b044bb1f55da20d44476c9b",
+  "checks": {
+    "Q1": {
+      "mongodb_rows": 32,
+      "postgresql_rows": 32,
+      "equivalent": true
+    },
+    "Q2": {
+      "mongodb_rows": 1000,
+      "postgresql_rows": 1000,
+      "equivalent": true
+    }
+  },
+  "status": "success"
+}

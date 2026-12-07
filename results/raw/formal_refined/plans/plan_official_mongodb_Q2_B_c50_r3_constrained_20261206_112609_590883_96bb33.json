@@ -1,0 +1,223 @@
+{
+  "explainVersion": "1",
+  "queryPlanner": {
+    "namespace": "benchmark.orders",
+    "parsedQuery": {
+      "$and": [
+        {
+          "payment.status": {
+            "$eq": "completed"
+          }
+        },
+        {
+          "timestamp": {
+            "$gte": "2026-01-01T00:00:00Z"
+          }
+        }
+      ]
+    },
+    "indexFilterSet": false,
+    "queryHash": "A5C45FD4",
+    "planCacheShapeHash": "A5C45FD4",
+    "planCacheKey": "8D9B57B8",
+    "optimizationTimeMillis": 0,
+    "maxIndexedOrSolutionsReached": false,
+    "maxIndexedAndSolutionsReached": false,
+    "maxScansToExplodeReached": false,
+    "prunedSimilarIndexes": false,
+    "winningPlan": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "transformBy": {
+        "_id": 0,
+        "order_id": 1,
+        "customer.id": 1,
+        "payment.final_total": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "sortPattern": {
+          "payment.final_total": -1,
+          "order_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 1000,
+        "type": "simple",
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "payment.status": {
+              "$eq": "completed"
+            }
+          },
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "timestamp": 1
+            },
+            "indexName": "idx_timestamp",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "timestamp": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "timestamp": [
+                "[\"2026-01-01T00:00:00Z\", {})"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "rejectedPlans": []
+  },
+  "executionStats": {
+    "executionSuccess": true,
+    "nReturned": 1000,
+    "executionTimeMillis": 5302,
+    "totalKeysExamined": 250060,
+    "totalDocsExamined": 250060,
+    "executionStages": {
+      "isCached": false,
+      "stage": "PROJECTION_DEFAULT",
+      "nReturned": 1000,
+      "executionTimeMillisEstimate": 5105,
+      "works": 251062,
+      "advanced": 1000,
+      "needTime": 250061,
+      "needYield": 0,
+      "saveState": 275,
+      "restoreState": 275,
+      "isEOF": 1,
+      "transformBy": {
+        "_id": 0,
+        "order_id": 1,
+        "customer.id": 1,
+        "payment.final_total": 1
+      },
+      "inputStage": {
+        "stage": "SORT",
+        "nReturned": 1000,
+        "executionTimeMillisEstimate": 5083,
+        "works": 251062,
+        "advanced": 1000,
+        "needTime": 250061,
+        "needYield": 0,
+        "saveState": 275,
+        "restoreState": 275,
+        "isEOF": 1,
+        "sortPattern": {
+          "payment.final_total": -1,
+          "order_id": 1
+        },
+        "memLimit": 104857600,
+        "limitAmount": 1000,
+        "type": "simple",
+        "totalDataSizeSorted": 1344316,
+        "usedDisk": false,
+        "spills": 0,
+        "spilledDataStorageSize": 0,
+        "inputStage": {
+          "stage": "FETCH",
+          "filter": {
+            "payment.status": {
+              "$eq": "completed"
+            }
+          },
+          "nReturned": 187424,
+          "executionTimeMillisEstimate": 4942,
+          "works": 250061,
+          "advanced": 187424,
+          "needTime": 62636,
+          "needYield": 0,
+          "saveState": 275,
+          "restoreState": 275,
+          "isEOF": 1,
+          "docsExamined": 250060,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 250060,
+            "executionTimeMillisEstimate": 196,
+            "works": 250061,
+            "advanced": 250060,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 275,
+            "restoreState": 275,
+            "isEOF": 1,
+            "keyPattern": {
+              "timestamp": 1
+            },
+            "indexName": "idx_timestamp",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "timestamp": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "timestamp": [
+                "[\"2026-01-01T00:00:00Z\", {})"
+              ]
+            },
+            "keysExamined": 250060,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    }
+  },
+  "queryShapeHash": "AE39F07445D77DEBDF43D3CA7CE5D348A9CD02972AD95C9770A7095B293C9FDE",
+  "command": {
+    "find": "orders",
+    "filter": {
+      "payment.status": "completed",
+      "timestamp": {
+        "$gte": "2026-01-01T00:00:00Z"
+      }
+    },
+    "projection": {
+      "_id": 0,
+      "order_id": 1,
+      "customer.id": 1,
+      "payment.final_total": 1
+    },
+    "sort": {
+      "payment.final_total": -1,
+      "order_id": 1
+    },
+    "limit": 1000,
+    "allowDiskUse": false,
+    "$db": "benchmark"
+  },
+  "serverInfo": {
+    "host": "64d9daa4a085",
+    "port": 27017,
+    "version": "8.0.34",
+    "gitVersion": "51db4515a6597aedcf6188ee4e48a27e65b065ae"
+  },
+  "serverParameters": {
+    "internalQueryFacetBufferSizeBytes": 104857600,
+    "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+    "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+    "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+    "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+    "internalQueryProhibitBlockingMergeOnMongoS": 0,
+    "internalQueryMaxAddToSetBytes": 104857600,
+    "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+    "internalQueryFrameworkControl": "trySbeRestricted",
+    "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+  },
+  "ok": 1.0
+}

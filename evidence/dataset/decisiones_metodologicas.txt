@@ -1,4 +1,4 @@
-﻿DECISIONES METODOLOGICAS DEL DATASET
+DECISIONES METODOLOGICAS DEL DATASET
 Proyecto: MongoDB vs PostgreSQL JSONB
 
 1. VOLUMEN
@@ -40,3 +40,6 @@ Los mismos datos se cargaran en MongoDB y PostgreSQL.
 Estas decisiones son convenciones de implementacion del dataset
 y no deben confundirse con requisitos expresamente definidos
 en el documento original.
+
+8. PREDICADO TEMPORAL INDEXABLE EN POSTGRESQL
+El dataset serializa los timestamps en UTC con formato ISO-8601 fijo y sufijo Z. Para Q2, comparar las cadenas normalizadas conserva el orden cronológico y permite al motor considerar el B-tree sobre data->>timestamp. MongoDB usa el mismo umbral textual. Se mantiene la misma condición semántica en ambos motores.

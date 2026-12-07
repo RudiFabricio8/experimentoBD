@@ -1,9 +1,9 @@
-﻿from pathlib import Path
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results" / "raw" / "formal"
+RESULTS = ROOT / "results" / "raw" / "formal_refined"
 OUTPUT = ROOT / "report" / "figures"
 
 CSV_FILE = RESULTS / "benchmark_results.csv"

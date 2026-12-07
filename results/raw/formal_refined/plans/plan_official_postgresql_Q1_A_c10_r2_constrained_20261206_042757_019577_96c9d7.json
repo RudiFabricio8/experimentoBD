@@ -1,0 +1,276 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Aggregate",
+      "Strategy": "Sorted",
+      "Partial Mode": "Simple",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 357995.08,
+      "Total Cost": 3327173.43,
+      "Plan Rows": 16498812,
+      "Plan Width": 136,
+      "Actual Startup Time": 3177.655,
+      "Actual Total Time": 10272.325,
+      "Actual Rows": 32,
+      "Actual Loops": 1,
+      "Group Key": [
+        "((((o.data -> 'customer'::text) -> 'geo'::text) ->> 'country'::text))",
+        "((elements.item ->> 'category'::text))"
+      ],
+      "Shared Hit Blocks": 15587,
+      "Shared Read Blocks": 78937,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 221596,
+      "Temp Written Blocks": 221850,
+      "Plans": [
+        {
+          "Node Type": "Incremental Sort",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 357995.08,
+          "Total Cost": 2378491.74,
+          "Plan Rows": 16498812,
+          "Plan Width": 96,
+          "Actual Startup Time": 3128.797,
+          "Actual Total Time": 9379.064,
+          "Actual Rows": 1224226,
+          "Actual Loops": 1,
+          "Sort Key": [
+            "((((o.data -> 'customer'::text) -> 'geo'::text) ->> 'country'::text))",
+            "((elements.item ->> 'category'::text))"
+          ],
+          "Presorted Key": [
+            "((((o.data -> 'customer'::text) -> 'geo'::text) ->> 'country'::text))"
+          ],
+          "Full-sort Groups": {
+            "Group Count": 4,
+            "Sort Methods Used": [
+              "quicksort"
+            ],
+            "Sort Space Memory": {
+              "Average Sort Space Used": 37,
+              "Peak Sort Space Used": 37
+            }
+          },
+          "Pre-sorted Groups": {
+            "Group Count": 4,
+            "Sort Methods Used": [
+              "external merge"
+            ],
+            "Sort Space Disk": {
+              "Average Sort Space Used": 56974,
+              "Peak Sort Space Used": 57032
+            }
+          },
+          "Shared Hit Blocks": 15587,
+          "Shared Read Blocks": 78937,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 221596,
+          "Temp Written Blocks": 221850,
+          "Plans": [
+            {
+              "Node Type": "Nested Loop",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Join Type": "Inner",
+              "Startup Cost": 357991.47,
+              "Total Cost": 1746124.76,
+              "Plan Rows": 16498812,
+              "Plan Width": 96,
+              "Actual Startup Time": 1328.574,
+              "Actual Total Time": 4164.797,
+              "Actual Rows": 1224226,
+              "Actual Loops": 1,
+              "Inner Unique": false,
+              "Shared Hit Blocks": 15587,
+              "Shared Read Blocks": 78937,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 164772,
+              "Temp Written Blocks": 164958,
+              "Plans": [
+                {
+                  "Node Type": "Gather Merge",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 357991.47,
+                  "Total Cost": 416220.51,
+                  "Plan Rows": 499964,
+                  "Plan Width": 1334,
+                  "Actual Startup Time": 1328.171,
+                  "Actual Total Time": 2440.717,
+                  "Actual Rows": 500000,
+                  "Actual Loops": 1,
+                  "Workers Planned": 2,
+                  "Workers Launched": 2,
+                  "Shared Hit Blocks": 15587,
+                  "Shared Read Blocks": 78937,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 164772,
+                  "Temp Written Blocks": 164958,
+                  "Plans": [
+                    {
+                      "Node Type": "Sort",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 356991.44,
+                      "Total Cost": 357512.24,
+                      "Plan Rows": 208318,
+                      "Plan Width": 1334,
+                      "Actual Startup Time": 1283.044,
+                      "Actual Total Time": 1430.867,
+                      "Actual Rows": 166667,
+                      "Actual Loops": 3,
+                      "Sort Key": [
+                        "((((o.data -> 'customer'::text) -> 'geo'::text) ->> 'country'::text))"
+                      ],
+                      "Sort Method": "external merge",
+                      "Sort Space Used": 192152,
+                      "Sort Space Type": "Disk",
+                      "Shared Hit Blocks": 15587,
+                      "Shared Read Blocks": 78937,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 164772,
+                      "Temp Written Blocks": 164958,
+                      "Workers": [
+                        {
+                          "Worker Number": 0,
+                          "Sort Method": "external merge",
+                          "Sort Space Used": 228608,
+                          "Sort Space Type": "Disk"
+                        },
+                        {
+                          "Worker Number": 1,
+                          "Sort Method": "external merge",
+                          "Sort Space Used": 238392,
+                          "Sort Space Type": "Disk"
+                        }
+                      ],
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": true,
+                          "Async Capable": false,
+                          "Relation Name": "orders",
+                          "Alias": "o",
+                          "Startup Cost": 0.0,
+                          "Total Cost": 96493.18,
+                          "Plan Rows": 208318,
+                          "Plan Width": 1334,
+                          "Actual Startup Time": 187.598,
+                          "Actual Total Time": 744.779,
+                          "Actual Rows": 166667,
+                          "Actual Loops": 3,
+                          "Shared Hit Blocks": 15473,
+                          "Shared Read Blocks": 78937,
+                          "Shared Dirtied Blocks": 0,
+                          "Shared Written Blocks": 0,
+                          "Local Hit Blocks": 0,
+                          "Local Read Blocks": 0,
+                          "Local Dirtied Blocks": 0,
+                          "Local Written Blocks": 0,
+                          "Temp Read Blocks": 0,
+                          "Temp Written Blocks": 0,
+                          "Workers": []
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "Node Type": "Function Scan",
+                  "Parent Relationship": "Inner",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Function Name": "jsonb_array_elements",
+                  "Alias": "elements",
+                  "Startup Cost": 0.01,
+                  "Total Cost": 2.0,
+                  "Plan Rows": 33,
+                  "Plan Width": 32,
+                  "Actual Startup Time": 0.002,
+                  "Actual Total Time": 0.002,
+                  "Actual Rows": 2,
+                  "Actual Loops": 500000,
+                  "Filter": "(((item ->> 'price'::text))::numeric > '50'::numeric)",
+                  "Rows Removed by Filter": 1,
+                  "Shared Hit Blocks": 0,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 194,
+      "Shared Read Blocks": 0,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 0.803,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 17,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      },
+      "Timing": {
+        "Generation": 1.214,
+        "Inlining": 281.876,
+        "Optimization": 151.74,
+        "Emission": 128.048,
+        "Total": 562.878
+      }
+    },
+    "Execution Time": 10462.492
+  }
+]

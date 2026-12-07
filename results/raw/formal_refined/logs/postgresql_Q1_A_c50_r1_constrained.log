@@ -1,0 +1,37 @@
+Contenedor validado: postgresql, perfil A, 4 CPU, 4096m RAM; política de memoria cgroups_v2_no_additional_swap.
+
+Preparando ejecución...
+Modo: OFICIAL
+Motor: postgresql
+Consulta: Q1
+Perfil: A
+Concurrencia: 50
+Repetición: 1
+Calentamiento: 60s
+Medición: 300s
+Enfriamiento: 60s
+
+Conectando trabajadores...
+DETALLE DEL FALLO: OperationalError: OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.')
+
+--- STDERR ---
+
+ERROR: La ejecución falló durante conexión, calentamiento o medición. No se generará un resultado válido.
+
+--- CONTAINER STATE ---
+running|false
+--- CONTAINER LOG ---
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-06 20:40:25.865 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-06 20:40:25.866 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-06 20:40:25.867 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-06 20:40:25.872 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-06 20:40:25.883 UTC [29] LOG:  database system was shut down at 2026-12-06 20:40:23 UTC
+2026-12-06 20:40:25.894 UTC [1] LOG:  database system is ready to accept connections
+2026-12-06 20:45:25.934 UTC [27] LOG:  checkpoint starting: time
+2026-12-06 20:45:42.140 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.618 s, sync=1.223 s, total=16.206 s; sync files=2, longest=0.725 s, average=0.612 s; distance=0 kB, estimate=0 kB; lsn=0/5DAF3A98, redo lsn=0/5DAF3A60
+2026-12-06 20:52:12.040 UTC [1] LOG:  server process (PID 590) exited with exit code 2
+2026-12-06 20:52:12.040 UTC [1] LOG:  terminating any other active server processes
+2026-12-06 20:52:15.972 UTC [1] LOG:  all server processes terminated; reinitializing

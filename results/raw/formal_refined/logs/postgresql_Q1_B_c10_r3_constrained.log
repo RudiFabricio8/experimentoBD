@@ -1,0 +1,51 @@
+Contenedor validado: postgresql, perfil B, 2 CPU, 2048m RAM; política de memoria cgroups_v2_no_additional_swap.
+
+Preparando ejecución...
+Modo: OFICIAL
+Motor: postgresql
+Consulta: Q1
+Perfil: B
+Concurrencia: 10
+Repetición: 3
+Calentamiento: 60s
+Medición: 300s
+Enfriamiento: 60s
+
+Conectando trabajadores...
+DETALLE DEL FALLO: OperationalError: OperationalError('consuming input failed: server closed the connection unexpectedly\n\tThis probably means the server terminated abnormally\n\tbefore or while processing the request.')
+
+--- STDERR ---
+
+ERROR: La ejecución falló durante conexión, calentamiento o medición. No se generará un resultado válido.
+
+--- CONTAINER STATE ---
+running|false
+--- CONTAINER LOG ---
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-06 18:46:22.927 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-06 18:46:22.927 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-06 18:46:22.928 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-06 18:46:22.936 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-06 18:46:22.949 UTC [29] LOG:  database system was shut down at 2026-12-06 15:20:53 UTC
+2026-12-06 18:46:22.962 UTC [1] LOG:  database system is ready to accept connections
+2026-12-06 18:51:23.009 UTC [27] LOG:  checkpoint starting: time
+2026-12-06 18:51:26.774 UTC [27] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.003 s, total=3.765 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/5DAF3640, redo lsn=0/5DAF3608
+2026-12-06 19:28:03.314 UTC [1] LOG:  server process (PID 2120) exited with exit code 2
+2026-12-06 19:28:03.314 UTC [1] LOG:  terminating any other active server processes
+2026-12-06 19:28:03.366 UTC [2121] LOG:  could not send data to client: Broken pipe
+2026-12-06 19:28:04.728 UTC [1] LOG:  all server processes terminated; reinitializing
+2026-12-06 19:28:05.139 UTC [2122] LOG:  database system was interrupted; last known up at 2026-12-06 18:51:26 UTC
+2026-12-06 19:28:07.166 UTC [2122] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-06 19:28:07.181 UTC [2122] LOG:  redo starts at 0/5DAF3608
+2026-12-06 19:28:07.181 UTC [2122] LOG:  invalid record length at 0/5DAF36F0: expected at least 24, got 0
+2026-12-06 19:28:07.181 UTC [2122] LOG:  redo done at 0/5DAF36B8 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-06 19:28:07.256 UTC [2123] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-06 19:28:07.358 UTC [2123] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.008 s, sync=0.004 s, total=0.171 s; sync files=2, longest=0.002 s, average=0.002 s; distance=0 kB, estimate=0 kB; lsn=0/5DAF36F0, redo lsn=0/5DAF36F0
+2026-12-06 19:28:07.436 UTC [1] LOG:  database system is ready to accept connections
+2026-12-06 19:30:16.933 UTC [2235] LOG:  could not send data to client: Broken pipe
+2026-12-06 19:30:16.933 UTC [2235] FATAL:  connection to client lost
+2026-12-06 19:30:17.898 UTC [1] LOG:  server process (PID 2233) exited with exit code 2
+2026-12-06 19:30:17.898 UTC [1] LOG:  terminating any other active server processes
+2026-12-06 19:30:18.061 UTC [1] LOG:  all server processes terminated; reinitializing

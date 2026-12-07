@@ -1,0 +1,4 @@
+worker_id,operation,latency_ms
+1,1,3377.6002
+1,2,3931.3537
+1,3,3465.7889

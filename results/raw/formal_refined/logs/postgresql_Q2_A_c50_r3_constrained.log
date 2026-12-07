@@ -1,0 +1,36 @@
+Contenedor validado: postgresql, perfil A, 4 CPU, 4096m RAM; política de memoria cgroups_v2_no_additional_swap.
+
+Preparando ejecución...
+Modo: OFICIAL
+Motor: postgresql
+Consulta: Q2
+Perfil: A
+Concurrencia: 50
+Repetición: 3
+Calentamiento: 60s
+Medición: 300s
+Enfriamiento: 60s
+
+Conectando trabajadores...
+
+Consultando métricas Prometheus de la ventana medida...
+
+=======================================================
+RESULTADO DE LA EJECUCIÓN
+=======================================================
+Modo: OFFICIAL
+Operaciones completadas: 884
+Errores: 0
+Resultados por operación: 1000
+Duración observada: 310.5387s
+QPS: 2.8467
+p50: 19283.777000000002
+p95: 22088.0001
+p99: 23385.502963
+Estado: SUCCESS
+Estado métricas Prometheus: SUCCESS
+CSV métricas: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\metrics_official_postgresql_Q2_A_c50_r3_constrained_20261206_055829_482663_2ba5bb.csv
+CSV resumen: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\benchmark_results.csv
+CSV latencias: C:\Users\E5570\OneDrive\Documentos\VisualStudioCode\experimento\results\raw\formal_refined\latencies_official_postgresql_Q2_A_c50_r3_constrained_20261206_055829_482663_2ba5bb.csv
+
+Enfriamiento: 60 segundos.

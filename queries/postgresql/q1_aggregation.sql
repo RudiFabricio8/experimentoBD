@@ -1,4 +1,4 @@
-﻿SELECT
+SELECT
     o.data->'customer'->'geo'->>'country' AS country,
     item->>'category' AS category,
     ROUND(
@@ -9,9 +9,9 @@
         2
     ) AS total_amount,
     ROUND(
-        AVG((item->>'price')::numeric),
+        AVG((item->>'qty')::numeric * (item->>'price')::numeric),
         2
-    ) AS average_price,
+    ) AS average_revenue,
     COUNT(*) AS item_count
 FROM orders AS o
 CROSS JOIN LATERAL jsonb_array_elements(o.data->'items') AS elements(item)

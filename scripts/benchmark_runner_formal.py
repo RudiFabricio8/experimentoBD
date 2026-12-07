@@ -47,7 +47,7 @@ QUERY_FILES = {
 }
 
 EXPECTED_RESULT_COUNTS = {"Q1": 32, "Q2": 1000}
-BARRIER_TIMEOUT_SECONDS = 30
+BARRIER_TIMEOUT_SECONDS = 300
 
 
 # ------------------------------------------------------------
@@ -207,10 +207,29 @@ def validate_container(engine: str, profile: str) -> None:
         raise RuntimeError("La RAM no coincide con el perfil.")
     if host_config.get("MemorySwap") != expected_swap:
         raise RuntimeError("El límite de memoria + swap no coincide con el perfil.")
+    # Docker Desktop on cgroups v2 does not expose MemorySwappiness in
+    # HostConfig. A memory+swap limit equal to the RAM limit means the
+    # container receives no additional swap allowance; validate that invariant.
+    cgroup_version = subprocess.run(
+        ["docker", "info", "--format", "{{.CgroupVersion}}"],
+        capture_output=True, text=True, check=False,
+    ).stdout.strip()
+    if cgroup_version == "2":
+        if expected_swap != expected_memory:
+            raise RuntimeError(
+                "En cgroups v2 el protocolo requiere memory_swap igual a memory "
+                "para no permitir swap adicional."
+            )
+        memory_policy = "cgroups_v2_no_additional_swap"
+    else:
+        if host_config.get("MemorySwappiness") != 0:
+            raise RuntimeError("memory_swappiness debe ser 0 según el protocolo.")
+        memory_policy = "swappiness_0"
 
     print(
         f"Contenedor validado: {engine}, perfil {profile}, "
-        f"{profile_data['cpus']} CPU, {profile_data['memory']} RAM."
+        f"{profile_data['cpus']} CPU, {profile_data['memory']} RAM; "
+        f"política de memoria {memory_policy}."
     )
 
 
@@ -218,7 +237,7 @@ def validate_container(engine: str, profile: str) -> None:
 # CONSULTAS
 # ------------------------------------------------------------
 
-def execute_mongodb(collection, query_name: str):
+def execute_mongodb(collection, query_name: str, memory_variant: str):
     if query_name == "Q1":
         pipeline = [
             {"$unwind": "$items"},
@@ -234,7 +253,7 @@ def execute_mongodb(collection, query_name: str):
                             "$multiply": ["$items.qty", "$items.price"]
                         }
                     },
-                    "average_price": {"$avg": "$items.price"},
+                    "average_revenue": {"$avg": {"$multiply": ["$items.qty", "$items.price"]}},
                     "item_count": {"$sum": 1},
                 }
             },
@@ -244,7 +263,7 @@ def execute_mongodb(collection, query_name: str):
                     "country": "$_id.country",
                     "category": "$_id.category",
                     "total_amount": {"$round": ["$total_amount", 2]},
-                    "average_price": {"$round": ["$average_price", 2]},
+                    "average_revenue": {"$round": ["$average_revenue", 2]},
                     "item_count": 1,
                 }
             },
@@ -269,13 +288,17 @@ def execute_mongodb(collection, query_name: str):
             .sort([("payment.final_total", -1), ("order_id", 1)])
             .limit(1000)
         )
+        cursor.allow_disk_use(memory_variant == "expanded")
         return list(cursor)
 
     raise ValueError(f"Consulta MongoDB no reconocida: {query_name}")
 
 
-def execute_postgresql(connection, query: str):
+def execute_postgresql(connection, query: str, query_name: str, memory_variant: str):
     with connection.cursor() as cursor:
+        if query_name == "Q2":
+            work_mem = "64MB" if memory_variant == "expanded" else "4MB"
+            cursor.execute("SELECT set_config('work_mem', %s, false)", (work_mem,))
         cursor.execute(query)
         return cursor.fetchall()
 
@@ -324,13 +347,15 @@ def execute_once(
     query_name: str,
     connection,
     sql_query: str | None,
+    memory_variant: str,
 ):
     if engine == "mongodb":
         return execute_mongodb(
             connection["benchmark"]["orders"],
             query_name,
+            memory_variant,
         )
-    return execute_postgresql(connection, sql_query)
+    return execute_postgresql(connection, sql_query, query_name, memory_variant)
 
 
 # ------------------------------------------------------------
@@ -346,6 +371,7 @@ def worker(
     warmup_seconds: int,
     measurement_seconds: int,
     barrier: threading.Barrier,
+    memory_variant: str,
 ):
     connection = None
     latencies = []
@@ -361,18 +387,19 @@ def worker(
         warmup_deadline = time.monotonic() + warmup_seconds
         while time.monotonic() < warmup_deadline:
             # Los errores durante warm-up invalidan la ejecución.
-            execute_once(engine, query_name, connection, sql_query)
+            execute_once(engine, query_name, connection, sql_query, memory_variant)
 
         barrier.wait(timeout=BARRIER_TIMEOUT_SECONDS)
 
         measurement_started = time.monotonic()
+        measurement_started_utc = datetime.now(timezone.utc).isoformat()
         measurement_deadline = measurement_started + measurement_seconds
 
         while time.monotonic() < measurement_deadline:
             operation_started = time.perf_counter()
             try:
                 result = execute_once(
-                    engine, query_name, connection, sql_query
+                    engine, query_name, connection, sql_query, memory_variant
                 )
                 elapsed_ms = (time.perf_counter() - operation_started) * 1000
                 latencies.append(elapsed_ms)
@@ -391,6 +418,7 @@ def worker(
                     raise
 
         elapsed_seconds = time.monotonic() - measurement_started
+        measurement_ended_utc = datetime.now(timezone.utc).isoformat()
         return {
             "worker_id": worker_id,
             "latencies": latencies,
@@ -398,6 +426,8 @@ def worker(
             "result_count": first_result_count,
             "inconsistent_counts": inconsistent_counts,
             "measurement_elapsed_seconds": elapsed_seconds,
+            "measurement_started_utc": measurement_started_utc,
+            "measurement_ended_utc": measurement_ended_utc,
         }
 
     except BaseException:
@@ -514,9 +544,16 @@ def collect_prometheus_metrics(engine: str, start_utc: datetime, end_utc: dateti
     queries = {
         "cpu_cores": f'rate(container_cpu_usage_seconds_total{{{selector}}}[1m])',
         "memory_working_set_mib": f'container_memory_working_set_bytes{{{selector}}} / 1024 / 1024',
+        "memory_rss_mib": f'container_memory_rss{{{selector}}} / 1024 / 1024',
         "cpu_throttled_seconds_per_second": f'rate(container_cpu_cfs_throttled_seconds_total{{{selector}}}[1m])',
         "cpu_throttled_periods_percent": f'100 * rate(container_cpu_cfs_throttled_periods_total{{{selector}}}[1m]) / rate(container_cpu_cfs_periods_total{{{selector}}}[1m])',
         "oom_events_total": f'container_oom_events_total{{{selector}}}',
+        "container_fs_read_bytes_per_second": f'sum(rate(container_fs_reads_bytes_total{{{selector}}}[1m]))',
+        "container_fs_write_bytes_per_second": f'sum(rate(container_fs_writes_bytes_total{{{selector}}}[1m]))',
+        "host_disk_read_bytes_per_second": 'sum(rate(node_disk_read_bytes_total[1m]))',
+        "host_disk_write_bytes_per_second": 'sum(rate(node_disk_written_bytes_total[1m]))',
+        "host_swap_free_bytes": 'node_memory_SwapFree_bytes',
+        "host_swap_total_bytes": 'node_memory_SwapTotal_bytes',
     }
     collected = {}
     raw_rows = []
@@ -538,8 +575,117 @@ def collect_prometheus_metrics(engine: str, start_utc: datetime, end_utc: dateti
         collected[f"{metric}_min"] = round(min(values), 6) if values else None
         if metric == "oom_events_total" and values:
             collected["oom_events_delta"] = round(max(values) - min(values), 6)
+    measured_seconds = max(0.0, (end_utc - start_utc).total_seconds())
+    throttled_rate = collected.get("cpu_throttled_seconds_per_second_mean")
+    collected["cpu_throttled_seconds_estimate"] = (
+        round(throttled_rate * measured_seconds, 6)
+        if throttled_rate is not None else None
+    )
+    swap_total = collected.get("host_swap_total_bytes_mean")
+    swap_free = collected.get("host_swap_free_bytes_mean")
+    collected["host_swap_used_mib_mean"] = (
+        round((swap_total - swap_free) / 1024 / 1024, 3)
+        if swap_total is not None and swap_free is not None else None
+    )
     collected["prometheus_status"] = "SUCCESS" if any(collected.get(k, 0) for k in ("cpu_cores_samples", "memory_working_set_mib_samples")) else "NO_DATA"
     return collected, raw_rows
+
+
+def plan_document_counts(engine: str, query_name: str, plan: dict):
+    if engine == "mongodb":
+        def find_examined(value):
+            if isinstance(value, dict):
+                if isinstance(value.get("totalDocsExamined"), (int, float)):
+                    return int(value["totalDocsExamined"])
+                for child in value.values():
+                    result = find_examined(child)
+                    if result is not None:
+                        return result
+            elif isinstance(value, list):
+                for child in value:
+                    result = find_examined(child)
+                    if result is not None:
+                        return result
+            return None
+        documents = find_examined(plan)
+    else:
+        documents = 0
+        def scan(value):
+            nonlocal documents
+            if isinstance(value, dict):
+                if value.get("Relation Name") == "orders":
+                    rows = float(value.get("Actual Rows") or 0)
+                    removed = float(value.get("Rows Removed by Filter") or 0)
+                    loops = float(value.get("Actual Loops") or 0)
+                    documents += int((rows + removed) * loops)
+                for child in value.values():
+                    scan(child)
+            elif isinstance(value, list):
+                for child in value:
+                    scan(child)
+        scan(plan)
+    if documents:
+        documents = min(int(documents), 500_000)
+    else:
+        documents = None
+    items = documents * 3 if query_name == "Q1" and documents else (0 if query_name == "Q2" else None)
+    return documents, items
+
+
+def collect_execution_plan(engine: str, query_name: str, query: str | None, env: dict, memory_variant: str):
+    if engine == "mongodb":
+        client = create_connection(engine, env)
+        try:
+            database = client["benchmark"]
+            if query_name == "Q1":
+                pipeline = [
+                    {"$unwind": "$items"},
+                    {"$match": {"items.price": {"$gt": 50}}},
+                    {"$group": {"_id": {"country": "$customer.geo.country", "category": "$items.category"},
+                                "total_amount": {"$sum": {"$multiply": ["$items.qty", "$items.price"]}},
+                                "average_revenue": {"$avg": {"$multiply": ["$items.qty", "$items.price"]}},
+                                "item_count": {"$sum": 1}}},
+                    {"$project": {"_id": 0, "country": "$_id.country", "category": "$_id.category",
+                                  "total_amount": {"$round": ["$total_amount", 2]},
+                                  "average_revenue": {"$round": ["$average_revenue", 2]}, "item_count": 1}},
+                    {"$sort": {"country": 1, "category": 1}},
+                ]
+                command = {"aggregate": "orders", "pipeline": pipeline, "cursor": {}, "allowDiskUse": False}
+            else:
+                command = {"find": "orders",
+                           "filter": {"payment.status": "completed", "timestamp": {"$gte": "2026-01-01T00:00:00Z"}},
+                           "projection": {"_id": 0, "order_id": 1, "customer.id": 1, "payment.final_total": 1},
+                           "sort": {"payment.final_total": -1, "order_id": 1}, "limit": 1000,
+                           "allowDiskUse": memory_variant == "expanded"}
+            plan = database.command({"explain": command, "verbosity": "executionStats"})
+        finally:
+            client.close()
+    else:
+        connection = create_connection(engine, env)
+        try:
+            with connection.cursor() as cursor:
+                if query_name == "Q2":
+                    cursor.execute("SELECT set_config('work_mem', %s, false)", ("64MB" if memory_variant == "expanded" else "4MB",))
+                cursor.execute("EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) " + query.rstrip().rstrip(";"))
+                plan = cursor.fetchone()[0]
+        finally:
+            connection.close()
+
+    def spilled(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key == "usedDisk" and child is True:
+                    return True
+                if key == "Sort Method" and isinstance(child, str) and ("disk" in child.lower() or "external" in child.lower()):
+                    return True
+                if key in {"Temp Read Blocks", "Temp Written Blocks"} and isinstance(child, (int, float)) and child > 0:
+                    return True
+                if spilled(child):
+                    return True
+        elif isinstance(value, list):
+            return any(spilled(child) for child in value)
+        return False
+    return plan, spilled(plan), *plan_document_counts(engine, query_name, plan)
 
 # ------------------------------------------------------------
 # EJECUCIÓN DE UNA PRUEBA
@@ -555,6 +701,7 @@ def run_benchmark(
     env: dict,
     results_dir: Path,
     smoke: bool,
+    memory_variant: str,
 ):
     if engine not in config["engines"]:
         raise ValueError("El motor no está incluido en benchmark.json.")
@@ -590,7 +737,6 @@ def run_benchmark(
     print(f"Enfriamiento: {cooldown}s")
 
     barrier = threading.Barrier(concurrency)
-    start_time = datetime.now(timezone.utc).isoformat()
     all_results = []
     failure = None
 
@@ -607,6 +753,7 @@ def run_benchmark(
                 warmup,
                 duration,
                 barrier,
+                memory_variant,
             )
             for worker_id in range(1, concurrency + 1)
         ]
@@ -630,9 +777,14 @@ def run_benchmark(
             "o medición. No se generará un resultado válido."
         ) from failure
 
-    end_time_dt = datetime.now(timezone.utc)
+    start_time_dt = min(
+        datetime.fromisoformat(item["measurement_started_utc"]) for item in all_results
+    )
+    end_time_dt = max(
+        datetime.fromisoformat(item["measurement_ended_utc"]) for item in all_results
+    )
+    start_time = start_time_dt.isoformat()
     end_time = end_time_dt.isoformat()
-    start_time_dt = datetime.fromisoformat(start_time)
 
     print("\nConsultando métricas Prometheus de la ventana medida...")
     try:
@@ -694,8 +846,24 @@ def run_benchmark(
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     identifier = (
         f"{'smoke' if smoke else 'official'}_{engine}_{query_name}_{profile}_"
-        f"c{concurrency}_r{repetition}_{timestamp}_{uuid.uuid4().hex[:6]}"
+        f"c{concurrency}_r{repetition}_{memory_variant}_{timestamp}_{uuid.uuid4().hex[:6]}"
     )
+
+    plan_dir = results_dir / "plans"
+    plan_dir.mkdir(parents=True, exist_ok=True)
+    plan_file = plan_dir / f"plan_{identifier}.json"
+    plan_status = "SUCCESS"
+    disk_spill = None
+    documents_examined = None
+    items_examined = None
+    try:
+        plan, disk_spill, documents_examined, items_examined = collect_execution_plan(
+            engine, query_name, sql_query, env, memory_variant
+        )
+        plan_file.write_text(json.dumps(plan, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    except Exception as plan_error:
+        plan_status = "ERROR"
+        plan_file.write_text(json.dumps({"error": f"{type(plan_error).__name__}: {plan_error}"}, indent=2), encoding="utf-8")
 
     latency_file = results_dir / f"latencies_{identifier}.csv"
     summary_file = results_dir / "benchmark_results.csv"
@@ -712,6 +880,14 @@ def run_benchmark(
         "execution_mode": "SMOKE" if smoke else "OFFICIAL",
         "engine": engine,
         "query": query_name,
+        "memory_variant": memory_variant if query_name == "Q2" else "not_applicable",
+        "memory_setting": (
+            ("allowDiskUse=" + ("true" if memory_variant == "expanded" else "false"))
+            if engine == "mongodb" and query_name == "Q2"
+            else ("work_mem=" + ("64MB" if memory_variant == "expanded" else "4MB"))
+            if engine == "postgresql" and query_name == "Q2"
+            else "not_applicable"
+        ),
         "profile": profile,
         "concurrency": concurrency,
         "repetition": repetition,
@@ -735,6 +911,23 @@ def run_benchmark(
         "max_ms": stats["max_ms"],
         "latencies_file": latency_file.name,
         "metrics_file": metrics_file.name,
+        "plan_file": str(plan_file.relative_to(results_dir)),
+        "plan_status": plan_status,
+        "disk_spill": disk_spill,
+        "documents_examined": documents_examined,
+        "items_examined": items_examined,
+        "cpu_core_seconds": (
+            round(prom_metrics["cpu_cores_mean"] * actual_duration, 6)
+            if prom_metrics.get("cpu_cores_mean") is not None else None
+        ),
+        "cpu_core_seconds_per_1000_documents": (
+            round(prom_metrics["cpu_cores_mean"] * actual_duration * 1000 / documents_examined, 8)
+            if prom_metrics.get("cpu_cores_mean") is not None and documents_examined else None
+        ),
+        "max_rss_mib_per_1000_documents": (
+            round(prom_metrics["memory_rss_mib_max"] * 1000 / documents_examined, 6)
+            if prom_metrics.get("memory_rss_mib_max") is not None and documents_examined else None
+        ),
         **prom_metrics,
         "status": (
             "SUCCESS"
@@ -743,6 +936,7 @@ def run_benchmark(
             and inconsistent_counts == 0
             and result_count == expected_count
             and (smoke or prom_metrics.get("prometheus_status") == "SUCCESS")
+            and plan_status == "SUCCESS"
             else "REVIEW"
         ),
     }
@@ -793,6 +987,10 @@ def parse_arguments():
         required=True,
     )
     parser.add_argument("--repetition", type=int, default=1)
+    parser.add_argument(
+        "--memory-variant", choices=["constrained", "expanded"],
+        default="constrained", help="Q2: allowDiskUse/work_mem bajo o alto."
+    )
 
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument(
@@ -816,7 +1014,7 @@ def main():
         env = load_env()
 
         base_results_dir = ROOT_DIR / config["results_directory"]
-        results_dir = base_results_dir / ("smoke" if args.smoke else "formal")
+        results_dir = base_results_dir / ("smoke_final" if args.smoke else "formal_refined")
         results_dir.mkdir(parents=True, exist_ok=True)
 
         run_benchmark(
@@ -829,6 +1027,7 @@ def main():
             env=env,
             results_dir=results_dir,
             smoke=args.smoke,
+            memory_variant=args.memory_variant,
         )
         return 0
 

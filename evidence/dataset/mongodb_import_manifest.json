@@ -1,0 +1,19 @@
+{
+  "engine": "MongoDB",
+  "database": "benchmark",
+  "collection": "orders",
+  "dataset": "results\\raw\\orders.jsonl",
+  "dataset_size_bytes": 497440018,
+  "dataset_sha256": "b747bdfea2eb07770c91277133cd9536b6b7bc2a0b044bb1f55da20d44476c9b",
+  "expected_documents": 500000,
+  "inserted_documents": 500000,
+  "verified_documents": 500000,
+  "indexes": [
+    "idx_timestamp",
+    "idx_order_id"
+  ],
+  "started_at_utc": "2026-12-06T05:28:43.935813+00:00",
+  "finished_at_utc": "2026-12-06T05:29:21.364120+00:00",
+  "duration_seconds": 37.428,
+  "status": "success"
+}

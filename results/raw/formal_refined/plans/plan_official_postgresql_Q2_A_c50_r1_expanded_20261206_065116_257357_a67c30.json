@@ -1,0 +1,164 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Limit",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 100129.05,
+      "Total Cost": 100245.72,
+      "Plan Rows": 1000,
+      "Plan Width": 96,
+      "Actual Startup Time": 297.767,
+      "Actual Total Time": 307.519,
+      "Actual Rows": 1000,
+      "Actual Loops": 1,
+      "Shared Hit Blocks": 16279,
+      "Shared Read Blocks": 78259,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0,
+      "Plans": [
+        {
+          "Node Type": "Gather Merge",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 100129.05,
+          "Total Cost": 100248.06,
+          "Plan Rows": 1020,
+          "Plan Width": 96,
+          "Actual Startup Time": 291.329,
+          "Actual Total Time": 301.014,
+          "Actual Rows": 1000,
+          "Actual Loops": 1,
+          "Workers Planned": 2,
+          "Workers Launched": 2,
+          "Shared Hit Blocks": 16279,
+          "Shared Read Blocks": 78259,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Sort",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 99129.02,
+              "Total Cost": 99130.3,
+              "Plan Rows": 510,
+              "Plan Width": 96,
+              "Actual Startup Time": 268.288,
+              "Actual Total Time": 268.352,
+              "Actual Rows": 787,
+              "Actual Loops": 3,
+              "Sort Key": [
+                "((((data -> 'payment'::text) ->> 'final_total'::text))::numeric) DESC",
+                "((data ->> 'order_id'::text))"
+              ],
+              "Sort Method": "top-N heapsort",
+              "Sort Space Used": 271,
+              "Sort Space Type": "Memory",
+              "Shared Hit Blocks": 16279,
+              "Shared Read Blocks": 78259,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Workers": [
+                {
+                  "Worker Number": 0,
+                  "Sort Method": "top-N heapsort",
+                  "Sort Space Used": 274,
+                  "Sort Space Type": "Memory"
+                },
+                {
+                  "Worker Number": 1,
+                  "Sort Method": "top-N heapsort",
+                  "Sort Space Used": 276,
+                  "Sort Space Type": "Memory"
+                }
+              ],
+              "Plans": [
+                {
+                  "Node Type": "Seq Scan",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": true,
+                  "Async Capable": false,
+                  "Relation Name": "orders",
+                  "Alias": "orders",
+                  "Startup Cost": 0.0,
+                  "Total Cost": 99106.09,
+                  "Plan Rows": 510,
+                  "Plan Width": 96,
+                  "Actual Startup Time": 4.4,
+                  "Actual Total Time": 239.764,
+                  "Actual Rows": 62475,
+                  "Actual Loops": 3,
+                  "Filter": "(((data ->> 'timestamp'::text) >= '2026-01-01T00:00:00Z'::text) AND (((data -> 'payment'::text) ->> 'status'::text) = 'completed'::text))",
+                  "Rows Removed by Filter": 104192,
+                  "Shared Hit Blocks": 16151,
+                  "Shared Read Blocks": 78259,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Workers": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Planning": {
+      "Shared Hit Blocks": 86,
+      "Shared Read Blocks": 27,
+      "Shared Dirtied Blocks": 0,
+      "Shared Written Blocks": 0,
+      "Local Hit Blocks": 0,
+      "Local Read Blocks": 0,
+      "Local Dirtied Blocks": 0,
+      "Local Written Blocks": 0,
+      "Temp Read Blocks": 0,
+      "Temp Written Blocks": 0
+    },
+    "Planning Time": 7.663,
+    "Triggers": [],
+    "JIT": {
+      "Functions": 13,
+      "Options": {
+        "Inlining": false,
+        "Optimization": false,
+        "Expressions": true,
+        "Deforming": true
+      },
+      "Timing": {
+        "Generation": 2.353,
+        "Inlining": 0.0,
+        "Optimization": 1.215,
+        "Emission": 18.239,
+        "Total": 21.808
+      }
+    },
+    "Execution Time": 342.285
+  }
+]
